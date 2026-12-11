@@ -8,7 +8,7 @@ This project replaces an existing setup based on:
 - `mono` as the command-line orchestrator
 - a convention where each repository is cloned as a sibling directory
 
-The first version keeps that operating model, but moves it into a desktop UI hosted inside [Maruzzella](../maruzzella) as a plugin.
+The first version keeps that operating model, but moves it into a desktop UI hosted inside [Maruzzella](https://github.com/lelloman/maruzzella) (0.2.0 from crates.io) as a plugin.
 
 ## Problem
 
@@ -211,9 +211,8 @@ The app is functional. The Cargo workspace is split into three crates:
 
 ## Building And Running
 
-The Cargo workspace patches the `maruzzella` crates to a sibling checkout
-(`[patch.crates-io]` in `Cargo.toml`), so a Maruzzella checkout must exist at
-`../maruzzella` next to this repository.
+The `maruzzella` crates come from crates.io (0.2.0). To try unreleased Maruzzella
+changes, add a local `[patch.crates-io]` pointing at a checkout without committing it.
 
 ```sh
 cargo run -p ronomepo-app -- --workspace ~/path/to/workspace
